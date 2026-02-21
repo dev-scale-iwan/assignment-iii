@@ -9,11 +9,12 @@ load_dotenv()
 client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"), base_url="https://openrouter.ai/api/v1")
 
 res = client.chat.completions.create(
-    model="google/gemini-3-flash-preview",
+    model="qwen/qwen3-vl-30b-a3b-thinking",
     messages=[
-        {"role": "system", "content": "You are a helpful assistant."},
-        {"role": "user", "content": "What is the capital of France?"},
+        {"role": "system", "content": "Always answer by trending stocks in IDX"},
+        {"role": "user", "content": "Give me 3 stocks IDX with potential growth in the next 6 months"},
     ],
+    extra_body={"reasoning": {"enabled": True}}
 )
 
 
